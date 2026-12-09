@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Nome] Contabilidade — [Cidade]</title>
+<meta name="description" content="Escritório de contabilidade em [Cidade] para MEI, Simples Nacional, Lucro Presumido e profissionais liberais. Planos com preço publicado e contador responsável com nome e CRC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Tokens (base: sistema de design "Trust & Authority" + ajustes livro-caixa) */
+  :root {
+    --fundo: #F7F6F2;
+    --cartao: #FFFFFF;
+    --tinta: #0F172A;
+    --texto: #334155;
+    --suave: #475569;
+    --primaria: #1E3A8A;
+    --primaria-escura: #172E6E;
+    --acento: #B45309;        /* só para ação principal */
+    --acento-escuro: #92400E;
+    --muted: #E9EEF5;
+    --borda: #CBD5E1;
+    --grade: rgba(30, 58, 138, .07);
+    --ok: #166534;
+    --max: 1200px;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px; --s7: 96px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--fundo); color: var(--tinta); font: 17px/1.6 'Plus Jakarta Sans', system-ui, sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  h1, h2, h3 { margin: 0; letter-spacing: -0.025em; }
+  h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.1; font-weight: 800; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding-inline: 40px; }
+  section.bloco { padding-block: var(--s7); }
+  .kicker { font-family: var(--mono); font-size: 13px; color: var(--primaria); margin: 0 0 var(--s2); letter-spacing: .02em; }
+  .lead { font-size: 19px; color: var(--texto); }
+
+  /* Acessibilidade */
+  .pular { position: absolute; left: 16px; top: -60px; background: var(--tinta); color: #fff; padding: 12px 16px; z-index: 100; }
+  .pular:focus { top: 12px; }
+  :focus-visible { outline: 3px solid var(--primaria); outline-offset: 3px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Botões */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 6px; font: 600 16px 'Plus Jakarta Sans', sans-serif; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+  .btn-acao { background: var(--acento); color: #fff; }
+  .btn-acao:hover { background: var(--acento-escuro); }
+  .btn-sec { border-color: var(--tinta); color: var(--tinta); background: transparent; }
+  .btn-sec:hover { background: var(--tinta); color: #fff; }
+  .btn svg { width: 18px; height: 18px; }
+
+  /* Faixa topo */
+  .topo { background: var(--tinta); color: #E2E8F0; font-size: 14px; }
+  .topo .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding-block: 9px; }
+  .topo b { color: #fff; font-weight: 600; }
+
+  /* Cabeçalho */
+  header { position: sticky; top: 0; z-index: 20; background: rgba(247,246,242,.95); backdrop-filter: blur(6px); border-bottom: 1px solid var(--borda); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 14px; }
+  .marca { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .marca .selo { width: 40px; height: 40px; border: 2px solid var(--primaria); border-radius: 6px; display: grid; place-items: center; font-family: var(--mono); font-weight: 500; color: var(--primaria); font-size: 15px; }
+  .marca strong { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; display: block; line-height: 1.1; }
+  .marca span { font-size: 13px; color: var(--suave); }
+  nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 15px; font-weight: 500; }
+  nav a { text-decoration: none; padding: 8px 0; }
+  nav a:hover { color: var(--primaria); }
+  .menu-btn { display: none; width: 44px; height: 44px; border: 1px solid var(--borda); border-radius: 6px; background: var(--cartao); cursor: pointer; align-items: center; justify-content: center; }
+
+  /* Hero com papel quadriculado */
+  .hero { background-image: linear-gradient(var(--grade) 1px, transparent 1px), linear-gradient(90deg, var(--grade) 1px, transparent 1px); background-size: 24px 24px; border-bottom: 1px solid var(--borda); }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: var(--s6); align-items: center; padding-block: 88px; }
+  .hero h1 { font-size: clamp(40px, 5.6vw, 70px); line-height: 1.03; font-weight: 800; }
+  .hero h1 .sub { color: var(--primaria); }
+  .hero .lead { margin: var(--s3) 0 var(--s4); max-width: 540px; }
+  .acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* Agenda do mês (o elemento principal) */
+  .agenda { background: var(--cartao); border: 1px solid var(--tinta); border-radius: 8px; box-shadow: 6px 6px 0 var(--tinta); }
+  .agenda header { position: static; background: none; backdrop-filter: none; display: flex; justify-content: space-between; align-items: baseline; padding: 18px 22px; border-bottom: 1px solid var(--borda); }
+  .agenda header h2 { font-size: 17px; font-weight: 700; letter-spacing: 0; }
+  .agenda header span { font-family: var(--mono); font-size: 13px; color: var(--suave); }
+  .agenda ol { list-style: none; margin: 0; padding: 0; }
+  .agenda li { display: grid; grid-template-columns: 78px 1fr auto; gap: 14px; align-items: center; padding: 14px 22px; border-bottom: 1px dashed var(--borda); }
+  .agenda .dia { font-family: var(--mono); font-size: 13px; color: var(--primaria); }
+  .agenda .o b { display: block; font-size: 15px; font-weight: 600; }
+  .agenda .o small { font-size: 13px; color: var(--suave); }
+  .agenda .st { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ok); }
+  .agenda .st svg { width: 16px; height: 16px; }
+  .agenda footer { padding: 14px 22px; font-size: 14px; color: var(--texto); background: var(--muted); border-radius: 0 0 8px 8px; }
+
+  /* Credenciais */
+  .provas { border-bottom: 1px solid var(--borda); background: var(--cartao); }
+  .provas .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .provas div { padding: 26px 20px; }
+  .provas div + div { border-left: 1px solid var(--borda); }
+  .provas b { display: block; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+  .provas span { font-size: 14px; color: var(--suave); }
+
+  /* Para quem */
+  .perfis { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s3); margin-top: var(--s5); }
+  .perfil { background: var(--cartao); border: 1px solid var(--borda); border-radius: 8px; padding: var(--s3); display: flex; flex-direction: column; gap: 10px; }
+  .perfil .tag { align-self: flex-start; font-family: var(--mono); font-size: 12px; color: var(--primaria); background: var(--muted); padding: 3px 8px; border-radius: 4px; }
+  .perfil h3 { font-size: 21px; font-weight: 700; }
+  .perfil p { margin: 0; font-size: 15px; color: var(--texto); }
+
+  /* Planos */
+  .planos-sec { background: var(--cartao); border-block: 1px solid var(--borda); }
+  .cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s3); }
+  .cab p { margin: 0; max-width: 420px; color: var(--texto); }
+  .planos { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); margin-top: var(--s5); }
+  .plano { border: 1px solid var(--borda); border-radius: 8px; padding: var(--s4); display: flex; flex-direction: column; gap: var(--s2); background: var(--fundo); }
+  .plano.destaque { border: 2px solid var(--primaria); background: var(--cartao); position: relative; }
+  .plano.destaque::before { content: "Mais escolhido"; position: absolute; top: -13px; left: 24px; background: var(--primaria); color: #fff; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 4px; }
+  .plano h3 { font-size: 22px; font-weight: 700; }
+  .plano .para { font-size: 14px; color: var(--suave); margin: -8px 0 0; }
+  .preco { font-size: 15px; color: var(--suave); }
+  .preco b { font-size: 40px; font-weight: 800; color: var(--tinta); letter-spacing: -0.03em; }
+  .plano ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--borda); }
+  .plano li { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--borda); font-size: 15px; color: var(--texto); }
+  .plano li svg { width: 18px; height: 18px; flex: none; color: var(--primaria); margin-top: 3px; }
+  .plano .btn { margin-top: auto; }
+  .nota { font-size: 14px; color: var(--suave); margin-top: var(--s3); }
+
+  /* Troca de contador */
+  .troca .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: var(--s6); }
+  .passos { list-style: none; margin: 0; padding: 0; counter-reset: p; }
+  .passos li { counter-increment: p; display: grid; grid-template-columns: 48px 1fr; gap: 18px; padding: 22px 0; border-top: 1px solid var(--borda); }
+  .passos li:last-child { border-bottom: 1px solid var(--borda); }
+  .passos li::before { content: counter(p, decimal-leading-zero); font-family: var(--mono); font-size: 15px; color: var(--primaria); padding-top: 3px; }
+  .passos h3 { font-size: 19px; font-weight: 700; margin-bottom: 4px; }
+  .passos p { margin: 0; color: var(--texto); font-size: 15px; }
+
+  /* Equipe */
+  .equipe { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); margin-top: var(--s5); }
+  .pessoa .foto { aspect-ratio: 1 / 1; border-radius: 8px; }
+  .pessoa h3 { font-size: 20px; font-weight: 700; margin-top: 14px; }
+  .pessoa .crc { font-family: var(--mono); font-size: 13px; color: var(--primaria); }
+  .pessoa p { margin: 6px 0 0; font-size: 15px; color: var(--texto); }
+  .foto { position: relative; background: #E2E1DA; overflow: hidden; }
+  .foto::before { content: attr(data-rotulo); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; font-size: 14px; color: var(--suave); }
+  .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  /* Dúvidas */
+  .duvidas .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: var(--s6); }
+  details { border-top: 1px solid var(--borda); }
+  details:last-child { border-bottom: 1px solid var(--borda); }
+  summary { list-style: none; cursor: pointer; padding: 20px 44px 20px 0; font-size: 18px; font-weight: 600; position: relative; min-height: 44px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; position: absolute; right: 8px; top: 26px; width: 10px; height: 10px; border-right: 2px solid var(--primaria); border-bottom: 2px solid var(--primaria); transform: rotate(45deg); transition: transform .2s; }
+  details[open] summary::after { transform: rotate(-135deg); top: 31px; }
+  details p { margin: 0 0 20px; color: var(--texto); max-width: 620px; }
+
+  /* Contato / formulário */
+  .contato { background: var(--tinta); color: #F1F5F9; }
+  .contato .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6); }
+  .contato .kicker { color: #93C5FD; }
+  .contato .lead { color: #CBD5E1; }
+  .dados { margin: var(--s4) 0 0; }
+  .dados div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #334155; }
+  .dados dt { color: #94A3B8; } .dados dd { margin: 0; text-align: right; }
+  form { background: var(--cartao); color: var(--tinta); border-radius: 8px; padding: var(--s4); display: grid; gap: 18px; }
+  form h3 { font-size: 22px; font-weight: 700; }
+  .campo { display: grid; gap: 6px; }
+  label { font-size: 15px; font-weight: 600; }
+  .ajuda { font-size: 13px; color: var(--suave); }
+  input, select, textarea { font: 16px 'Plus Jakarta Sans', sans-serif; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--borda); border-radius: 6px; background: #fff; color: var(--tinta); }
+  textarea { min-height: 96px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { border-color: var(--primaria); outline: 3px solid rgba(30,58,138,.2); outline-offset: 0; }
+  .erro { font-size: 13px; color: #B91C1C; display: none; }
+  .campo.invalido input { border-color: #B91C1C; }
+  .campo.invalido .erro { display: block; }
+
+  footer.rodape { font-size: 14px; color: var(--suave); }
+  footer.rodape .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding-block: 28px; }
+
+  .zap-fixo { display: none; position: fixed; right: 16px; bottom: 16px; z-index: 30; box-shadow: 0 6px 18px rgba(15,23,42,.25); }
+
+  /* Entrada sutil (300–400ms, deslocamento pequeno) */
+  .surge { opacity: 0; transform: translateY(12px); transition: opacity .35s ease-out, transform .35s ease-out; }
+  .surge.visivel { opacity: 1; transform: none; }
+  .no-js .surge { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .surge { opacity: 1; transform: none; transition: none; } }
+
+  @media (max-width: 1024px) {
+    .hero .wrap, .troca .wrap, .duvidas .wrap, .contato .wrap { grid-template-columns: 1fr; gap: var(--s5); }
+    .agenda { max-width: 520px; }
+    .perfis { grid-template-columns: 1fr 1fr; }
+    .planos { grid-template-columns: 1fr; max-width: 520px; }
+    .equipe { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    .wrap { padding-inline: 20px; }
+    section.bloco { padding-block: var(--s6); }
+    .menu-btn { display: inline-flex; }
+    header .wrap > .btn { display: none; }
+    nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--fundo); border-bottom: 1px solid var(--borda); }
+    nav.aberto { display: block; }
+    nav ul { flex-direction: column; gap: 0; padding: 8px 20px 16px; }
+    nav li a { display: block; padding: 12px 0; border-bottom: 1px solid var(--borda); }
+    .hero .wrap { padding-block: var(--s6); }
+    .agenda li { grid-template-columns: 64px 1fr; }
+    .agenda .st { grid-column: 2; }
+    .provas .wrap { grid-template-columns: 1fr 1fr; }
+    .provas div:nth-child(3) { border-left: 0; }
+    .provas div:nth-child(n+3) { border-top: 1px solid var(--borda); }
+    .perfis, .equipe { grid-template-columns: 1fr; }
+    form { padding: var(--s3); }
+    .zap-fixo { display: inline-flex; }
+  }
+</style>
+</head>
+<body class="no-js">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="topo">
+  <div class="wrap">
+    <span><b>Prazo da folha:</b> salários até o 5º dia útil. Já está no nosso calendário.</span>
+    <span>(41) [Telefone] · [contato@dominio.com.br]</span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="marca">
+      <span class="selo" aria-hidden="true">[N]</span>
+      <span><strong>[Nome] Contabilidade</strong><span>CRC-PR [nº do escritório]</span></span>
+    </a>
+    <nav id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#para-quem">Para quem</a></li>
+        <li><a href="#planos">Planos</a></li>
+        <li><a href="#trocar">Trocar de contador</a></li>
+        <li><a href="#equipe">Equipe</a></li>
+        <li><a href="#duvidas">Dúvidas</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-acao" href="#contato">Pedir proposta</a>
+    <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="conteudo">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Escritório contábil em [Cidade] desde [ano]</p>
+      <h1>Imposto em dia, <span class="sub">sem você precisar lembrar da data.</span></h1>
+      <p class="lead">Cuidamos das guias, da folha e das declarações da sua empresa, e avisamos pelo WhatsApp só quando precisamos de você. O preço do plano está publicado aqui embaixo.</p>
+      <div class="acoes">
+        <a class="btn btn-acao" href="#contato">Pedir proposta</a>
+        <a class="btn btn-sec" href="#planos">Ver planos e preços</a>
+      </div>
+    </div>
+
+    <article class="agenda surge" aria-labelledby="agenda-t">
+      <header>
+        <h2 id="agenda-t">Agenda do mês</h2>
+        <span id="agenda-mes">[mês/ano]</span>
+      </header>
+      <ol>
+        <li><span class="dia">5º DIA ÚTIL</span><span class="o"><b>Folha de pagamento</b><small>Holerites e pró-labore</small></span><span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Conosco</span></li>
+        <li><span class="dia">DIA 20</span><span class="o"><b>DAS do Simples Nacional</b><small>Guia enviada no seu WhatsApp</small></span><span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Conosco</span></li>
+        <li><span class="dia">DIA 20</span><span class="o"><b>FGTS Digital</b><small>Funcionários registrados</small></span><span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Conosco</span></li>
+        <li><span class="dia">TODO MÊS</span><span class="o"><b>Notas, extratos e conciliação</b><small>Você manda, a gente organiza</small></span><span class="st"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Conosco</span></li>
+      </ol>
+      <footer>Sua parte: enviar as notas e os extratos até o dia [X].</footer>
+    </article>
+  </div>
+</section>
+
+<!-- CREDENCIAIS -->
+<section class="provas" aria-label="Sobre o escritório">
+  <div class="wrap">
+    <div><b>CRC-PR [nº]</b><span>registro do escritório</span></div>
+    <div><b>[X] empresas</b><span>atendidas hoje</span></div>
+    <div><b>Desde [ano]</b><span>em [Cidade]</span></div>
+    <div><b>Até 1 dia útil</b><span>para responder no WhatsApp</span></div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section id="para-quem" class="wrap bloco">
+  <p class="kicker">Para quem</p>
+  <h2>Atendemos empresas pequenas<br>e quem está começando</h2>
+  <div class="perfis">
+    <article class="perfil surge"><span class="tag">MEI</span><h3>Vai deixar de ser MEI</h3><p>Fazemos o desenquadramento e a transição para o Simples sem multa por atraso.</p></article>
+    <article class="perfil surge"><span class="tag">SIMPLES</span><h3>Comércio e serviços</h3><p>Apuração do DAS, folha com até [X] funcionários e emissão de notas.</p></article>
+    <article class="perfil surge"><span class="tag">PRESUMIDO</span><h3>Empresas que cresceram</h3><p>Análise anual de qual regime de tributação sai mais barato para o seu faturamento.</p></article>
+    <article class="perfil surge"><span class="tag">PJ</span><h3>Profissionais liberais</h3><p>Médicos, dentistas, advogados, desenvolvedores: abertura do CNPJ e Fator R.</p></article>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section id="planos" class="planos-sec bloco">
+  <div class="wrap">
+    <div class="cab">
+      <div>
+        <p class="kicker">Planos</p>
+        <h2>Preço publicado, sem surpresa no boleto</h2>
+      </div>
+      <p>Valores mensais. O plano final depende do faturamento e do número de funcionários, e é confirmado na proposta.</p>
+    </div>
+    <div class="planos">
+      <article class="plano surge">
+        <h3>Essencial</h3><p class="para">MEI e prestadores de serviço sem funcionários</p>
+        <p class="preco">a partir de <b>R$ [—]</b>/mês</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Apuração de impostos</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Pró-labore do sócio</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Declarações anuais</li>
+        </ul>
+        <a class="btn btn-sec" href="#contato" data-plano="Essencial">Quero este</a>
+      </article>
+      <article class="plano destaque surge">
+        <h3>Empresa</h3><p class="para">Simples Nacional com até [X] funcionários</p>
+        <p class="preco">a partir de <b>R$ [—]</b>/mês</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Tudo do Essencial</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Folha, férias e rescisões</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Conciliação bancária mensal</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Reunião trimestral de resultado</li>
+        </ul>
+        <a class="btn btn-acao" href="#contato" data-plano="Empresa">Quero este</a>
+      </article>
+      <article class="plano surge">
+        <h3>Gestão</h3><p class="para">Lucro Presumido ou equipes maiores</p>
+        <p class="preco">sob <b>proposta</b></p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Tudo do Empresa</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Planejamento tributário anual</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Relatórios mensais (DRE e caixa)</li>
+        </ul>
+        <a class="btn btn-sec" href="#contato" data-plano="Gestão">Pedir proposta</a>
+      </article>
+    </div>
+    <p class="nota">Abertura de empresa: R$ [—], cobrada uma vez. Alteração contratual e certidões: consulte.</p>
+  </div>
+</section>
+
+<!-- TROCA DE CONTADOR -->
+<section id="trocar" class="troca bloco">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Trocar de contador</p>
+      <h2>Mudar de escritório é mais simples do que parece</h2>
+      <p class="lead" style="margin-top:var(--s3)">Você não precisa ligar para o contador antigo nem juntar papelada. Pedimos tudo por você.</p>
+    </div>
+    <ol class="passos">
+      <li><div><h3>Conversa e proposta</h3><p>Entendemos a empresa e enviamos a proposta por escrito.</p></div></li>
+      <li><div><h3>Carta de transferência</h3><p>Solicitamos ao escritório anterior os livros, as senhas e o histórico.</p></div></li>
+      <li><div><h3>Revisão do que veio</h3><p>Conferimos os últimos meses e avisamos se encontrarmos alguma pendência.</p></div></li>
+      <li><div><h3>Primeiro mês conosco</h3><p>Você recebe a agenda do mês e as guias pelo WhatsApp, já no nosso calendário.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+<section id="equipe" class="wrap bloco" style="padding-top:0">
+  <p class="kicker">Equipe</p>
+  <h2>Quem cuida da sua empresa</h2>
+  <div class="equipe">
+    <article class="pessoa surge"><div class="foto" data-rotulo="Foto"><img src="img/contador-1.jpg" alt="[Nome Sobrenome]" onerror="this.remove()"></div><h3>[Nome Sobrenome]</h3><span class="crc">Contador · CRC-PR [nº]</span><p>Responsável técnico. Cuida do fiscal e do planejamento tributário.</p></article>
+    <article class="pessoa surge"><div class="foto" data-rotulo="Foto"><img src="img/contador-2.jpg" alt="[Nome Sobrenome]" onerror="this.remove()"></div><h3>[Nome Sobrenome]</h3><span class="crc">Departamento pessoal</span><p>Folha, admissões, férias e rescisões.</p></article>
+    <article class="pessoa surge"><div class="foto" data-rotulo="Foto"><img src="img/contador-3.jpg" alt="[Nome Sobrenome]" onerror="this.remove()"></div><h3>[Nome Sobrenome]</h3><span class="crc">Atendimento</span><p>Quem responde o seu WhatsApp e envia as guias.</p></article>
+  </div>
+</section>
+
+<!-- DÚVIDAS -->
+<section id="duvidas" class="duvidas bloco" style="background:var(--cartao);border-top:1px solid var(--borda)">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Dúvidas</p>
+      <h2>Perguntas que todo mundo faz</h2>
+    </div>
+    <div>
+      <details open><summary>Preciso ir até o escritório?</summary><p>Não. Atendemos clientes de [Cidade] e de outras cidades totalmente on-line. Se preferir, o escritório fica na Rua [Endereço].</p></details>
+      <details><summary>Como envio as notas e os extratos?</summary><p>Pelo WhatsApp, e-mail ou pelo portal do cliente. Mandamos um lembrete alguns dias antes do prazo.</p></details>
+      <details><summary>Tem fidelidade?</summary><p>[Não há fidelidade. Para cancelar, basta avisar com [X] dias de antecedência.]</p></details>
+      <details><summary>Vocês fazem imposto de renda de pessoa física?</summary><p>Sim, para sócios dos clientes e também avulso. O valor é informado antes.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="contato bloco">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Proposta</p>
+      <h2>Receba a proposta em até 1 dia útil</h2>
+      <p class="lead" style="margin-top:var(--s3)">Responda três perguntas. A conversa continua no WhatsApp, sem ligação de vendedor.</p>
+      <dl class="dados">
+        <div><dt>Endereço</dt><dd>Rua [Endereço], [Nº], sala [—] — [Cidade]/PR</dd></div>
+        <div><dt>Horário</dt><dd>Seg–Sex, 8h30–18h</dd></div>
+        <div><dt>Telefone</dt><dd>(41) [Telefone]</dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:[contato@dominio.com.br]">[contato@dominio.com.br]</a></dd></div>
+      </dl>
+    </div>
+    <form id="form" novalidate>
+      <h3>Pedir proposta</h3>
+      <div class="campo">
+        <label for="nome">Seu nome</label>
+        <input id="nome" name="nome" autocomplete="name" required>
+        <span class="erro" id="nome-erro">Escreva seu nome.</span>
+      </div>
+      <div class="campo">
+        <label for="tipo">Tipo de empresa</label>
+        <select id="tipo" name="tipo">
+          <option>Ainda não tenho empresa</option>
+          <option>MEI</option>
+          <option selected>Simples Nacional</option>
+          <option>Lucro Presumido</option>
+          <option>Não sei</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="func">Quantos funcionários?</label>
+        <select id="func" name="func">
+          <option>Nenhum</option><option>1 a 5</option><option>6 a 20</option><option>Mais de 20</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="obs">Algo que devemos saber? <span class="ajuda">(opcional)</span></label>
+        <textarea id="obs" name="obs" placeholder="Ex.: quero trocar de contador, vou abrir CNPJ…"></textarea>
+      </div>
+      <button class="btn btn-acao" type="submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>
+        Continuar no WhatsApp
+      </button>
+      <span class="ajuda">Abre o WhatsApp com suas respostas preenchidas.</span>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <span>[Nome] Contabilidade · CRC-PR [nº] · CNPJ [—]</span>
+    <span>Responsável técnico: [Nome] · CRC-PR [nº]</span>
+  </div>
+</footer>
+
+<a class="btn btn-acao zap-fixo js-zap" href="#" aria-label="Falar pelo WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>
+  WhatsApp
+</a>
+
+<script>
+  document.body.classList.remove('no-js');
+
+  // ===== CONFIGURE AQUI =====
+  const WHATSAPP = '5541900000000'; // DDI + DDD + número, só dígitos
+  const zap = msg => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+
+  document.querySelectorAll('.js-zap').forEach(a => {
+    a.href = zap('Olá! Vim pelo site e quero falar sobre contabilidade.');
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+
+  // Mês atual na agenda
+  const mes = new Date().toLocaleDateString('pt-BR', { month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' });
+  document.getElementById('agenda-mes').textContent = mes.toUpperCase();
+
+  // Botões dos planos já preenchem o formulário
+  let planoEscolhido = '';
+  document.querySelectorAll('[data-plano]').forEach(b => b.addEventListener('click', () => {
+    planoEscolhido = b.dataset.plano;
+    setTimeout(() => document.getElementById('nome').focus({ preventScroll: true }), 400);
+  }));
+
+  // Formulário → WhatsApp, com erro ao lado do campo
+  const form = document.getElementById('form');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const nome = form.nome.value.trim();
+    const campo = form.nome.closest('.campo');
+    if (!nome) {
+      campo.classList.add('invalido');
+      form.nome.setAttribute('aria-invalid', 'true');
+      form.nome.setAttribute('aria-describedby', 'nome-erro');
+      form.nome.focus();
+      return;
+    }
+    campo.classList.remove('invalido');
+    form.nome.removeAttribute('aria-invalid');
+    const linhas = [
+      `Olá! Sou ${nome} e quero uma proposta.`,
+      `Empresa: ${form.tipo.value}`,
+      `Funcionários: ${form.func.value}`,
+      planoEscolhido && `Plano de interesse: ${planoEscolhido}`,
+      form.obs.value.trim() && `Obs.: ${form.obs.value.trim()}`
+    ].filter(Boolean);
+    window.open(zap(linhas.join('\n')), '_blank', 'noopener');
+  });
+
+  // Entrada sutil ao rolar
+  const obs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visivel'); obs.unobserve(e.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll('.surge').forEach(el => obs.observe(el));
+
+  // Menu no celular
+  const btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+  btn.addEventListener('click', () => btn.setAttribute('aria-expanded', menu.classList.toggle('aberto')));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('aberto'); btn.setAttribute('aria-expanded', false);
+  }));
+</script>
+</body>
+</html>
